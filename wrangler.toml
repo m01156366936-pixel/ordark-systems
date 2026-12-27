@@ -9,7 +9,7 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "ordark-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "7775927a-e7b2-401d-ab86-b88bfd32afd8"
 migrations_dir = "migrations"
 [vars]
 APP_ORIGIN = "https://YOUR-DOMAIN.com"
