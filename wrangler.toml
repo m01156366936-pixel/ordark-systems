@@ -1,0 +1,16 @@
+name = "ordark-systems"
+main = "worker/index.ts"
+compatibility_date = "2025-01-15"
+compatibility_flags = ["nodejs_compat"]
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+[[d1_databases]]
+binding = "DB"
+database_name = "ordark-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+[vars]
+APP_ORIGIN = "https://YOUR-DOMAIN.com"
+# Set ADMIN_SETUP_TOKEN as a secret with: npx wrangler secret put ADMIN_SETUP_TOKEN
