@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "kB3kdLKowxgjTXyVHrmWb9iY2WA2";
+    }
+
+    match /products/{productId} {
+      allow read: if isAdmin() || resource.data.is_published == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /demos/{demoId} {
+      allow read: if isAdmin() || resource.data.is_active == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
