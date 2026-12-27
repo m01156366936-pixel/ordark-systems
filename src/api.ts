@@ -20,7 +20,7 @@ async function audit(action: string, type: string, id: string) {
     entity_id: id, created_at: serverTimestamp()
   });
 }
-export async function api(path: string, method = 'GET', data?: Data) {
+export async function api(path: string, method = 'GET', data?: Data, _csrf = '') {
   const isAdmin = !!auth.currentUser;
   if (path === '/admin/login' && method === 'POST') {
     const result = await signInWithEmailAndPassword(auth, data?.email, data?.password);
