@@ -12,5 +12,5 @@ database_name = "ordark-db"
 database_id = "7775927a-e7b2-401d-ab86-b88bfd32afd8"
 migrations_dir = "migrations"
 [vars]
-APP_ORIGIN = "https://YOUR-DOMAIN.com"
+APP_ORIGIN = "https://systems.ordark.workers.dev"
 # Set ADMIN_SETUP_TOKEN as a secret with: npx wrangler secret put ADMIN_SETUP_TOKEN
