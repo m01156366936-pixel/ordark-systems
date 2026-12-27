@@ -1,6 +1,6 @@
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import {
-  addDoc, collection, deleteDoc, doc, getDocs, orderBy, query,
+  addDoc, collection, deleteDoc, doc, getDocs, query, where,
   serverTimestamp, updateDoc, writeBatch
 } from 'firebase/firestore';
 import { auth, db } from './firebase';
@@ -9,8 +9,8 @@ type Data = Record<string, any>;
 const productsRef = collection(db, 'products');
 const demosRef = collection(db, 'demos');
 
-async function rows(ref: ReturnType<typeof collection>) {
-  const snap = await getDocs(ref);
+async function rows(ref: ReturnType<typeof collection>, publicField?: string) {
+  const snap = await getDocs(publicField ? query(ref, where(publicField, '==', true)) : ref);
   return snap.docs.map(item => ({ id: item.id, ...item.data() } as Data));
 }
 async function audit(action: string, type: string, id: string) {
@@ -31,9 +31,8 @@ export async function api(path: string, method = 'GET', data?: Data) {
     return { ok: true };
   }
   if (path === '/products' && method === 'GET') {
-    const all = await rows(productsRef);
-    const visible = isAdmin ? all : all.filter(p => p.is_published === true || p.is_published === 1);
-    const demos = await rows(demosRef);
+    const visible = await rows(productsRef, isAdmin ? undefined : 'is_published');
+    const demos = await rows(demosRef, isAdmin ? undefined : 'is_active');
     return visible
       .sort((a,b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))
       .map(p => ({ ...p, is_published: p.is_published === true ? 1 : p.is_published, demos: demos
